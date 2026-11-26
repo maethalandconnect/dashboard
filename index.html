@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>ระบบเชื่อมโยงข้อมูลข่าวสารและติดตามสถานะงานที่ดินออนไลน์ สำนักงานที่ดินจังหวัดลำปาง สาขาแม่ทะ (Mae Tha Land Connect)</title>
+  <meta name="description" content="ระบบบริการประชาชนออนไลน์ ติดตามสถานะคำขอ ข้อมูลข่าวสาร และบริการดิจิทัล สำนักงานที่ดินจังหวัดลำปาง สาขาแม่ทะ">
+
+  <!-- Open Graph สำหรับแสดงตัวอย่างลิงก์เมื่อแชร์ผ่าน LINE / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Mae Tha Land Connect - สำนักงานที่ดินจังหวัดลำปาง สาขาแม่ทะ">
+  <meta property="og:description" content="ระบบเชื่อมโยงข้อมูลข่าวสารและติดตามสถานะงานที่ดินออนไลน์ สำนักงานที่ดินจังหวัดลำปาง สาขาแม่ทะ">
+
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #f1f5f9;
+      font-family: 'Prompt', sans-serif;
+    }
+
+    #app-frame {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      height: 100dvh;
+      border: none;
+      display: block;
+      background: #ffffff;
+    }
+
+    /* หน้าจอโหลดระหว่างเชื่อมต่อระบบ Google Apps Script */
+    #loader {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(135deg, #0f331d 0%, #1a4d2e 100%);
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+      transition: opacity 0.35s ease, visibility 0.35s ease;
+      padding: 20px;
+      text-align: center;
+    }
+
+    #loader.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .spinner {
+      width: 48px;
+      height: 48px;
+      border: 4px solid rgba(255, 255, 255, 0.2);
+      border-top-color: #d4af37;
+      border-right-color: #34d399;
+      border-radius: 50%;
+      animation: spin 0.9s linear infinite;
+      margin-bottom: 16px;
+    }
+
+    .loader-title {
+      font-size: 17px;
+      font-weight: 600;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+
+    .loader-sub {
+      font-size: 13px;
+      color: #cbd5e1;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+  <div id="loader">
+    <div class="spinner"></div>
+    <div class="loader-title">Mae Tha Land Connect</div>
+    <div class="loader-sub">กำลังเชื่อมต่อระบบ สำนักงานที่ดินจังหวัดลำปาง สาขาแม่ทะ...</div>
+  </div>
+
+  <iframe
+    id="app-frame"
+    title="Mae Tha Land Connect"
+    allow="geolocation; microphone; camera; clipboard-read; clipboard-write; fullscreen"
+    allowfullscreen>
+  </iframe>
+
+  <script>
+    (function () {
+      const GAS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbx7Po75hr1BXe7WW26A6m8kc5FZxcc4HpRbmH-hRfPh5gz1d9GxL8a4qvA27iFOhkDq/exec";
+      const iframe = document.getElementById("app-frame");
+      const loader = document.getElementById("loader");
+
+      // ส่งต่อค่า Query String เช่น ?page=report หรือ ?page=news ไปยัง Apps Script อัตโนมัติ
+      const queryParams = window.location.search || "";
+      iframe.src = GAS_WEBAPP_URL + queryParams;
+
+      function hideLoader() {
+        if (loader && !loader.classList.contains("hidden")) {
+          loader.classList.add("hidden");
+        }
+      }
+
+      iframe.addEventListener("load", hideLoader);
+
+      // ป้องกันหน้าจอโหลดค้างกรณีเครือข่ายช้า
+      setTimeout(hideLoader, 4500);
+    })();
+  </script>
+</body>
+</html>
